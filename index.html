@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OBIRI-YEBOAHcode | Ghana SHS Learner Manuals (Years 1–3)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f4f6f9; color: #1f2937; line-height: 1.55; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 18px; }
+
+    header.navbar { background: #0a0a0a; color: #fff; padding: 12px 0; position: sticky; top: 0; z-index: 10; border-bottom: 2px solid #d4af37; }
+    .nav-content { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; }
+
+    .brand { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #fff; }
+    .brand img { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; border: 1.5px solid #d4af37; }
+    .brand span { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.8px; color: #f59e0b; margin-top: 3px; }
+
+    /* Stylish Top-Middle Name */
+    .center-brand {
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1rem, 2.5vw, 1.45rem);
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #fff7cc, #f59e0b, #fde047, #d4af37);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 18px rgba(245, 158, 11, 0.25);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Side Controls (Play Button + Links) */
+    .nav-right { display: flex; align-items: center; gap: 14px; }
+    .nav-links { display: flex; align-items: center; gap: 14px; }
+    .nav-links a { color: #e5e7eb; text-decoration: none; font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
+    .nav-links a:hover { color: #f59e0b; }
+
+    .speech-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1.5px solid #d4af37;
+      background: rgba(212, 175, 55, 0.14);
+      color: #fde68a;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+    .speech-btn:hover { background: #d4af37; color: #0a0a0a; }
+    .speech-btn.playing { background: #dc2626; border-color: #fca5a5; color: #fff; }
+
+    .hero { background: linear-gradient(135deg, #065f46, #047857); color: #fff; text-align: center; padding: 48px 18px; }
+    .hero h2 { font-size: 1.85rem; margin-bottom: 10px; }
+    .hero p { max-width: 680px; margin: 0 auto 20px; color: #d1fae5; font-size: 0.98rem; }
+
+    .controls { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    #searchInput { width: 100%; max-width: 500px; padding: 12px 16px; border-radius: 10px; border: none; font-size: 1rem; color: #111827; }
+
+    .filter-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .filter-btn { padding: 7px 15px; border: 1.5px solid rgba(255,255,255,0.85); background: transparent; color: #fff; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.88rem; }
+    .filter-btn.active, .filter-btn:hover { background: #fff; color: #065f46; }
+
+    .status-bar { margin: 22px auto 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.9rem; color: #4b5563; }
+
+    .manuals-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; padding: 18px 0 44px; }
+    .card { background: #fff; border-radius: 12px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #e5e7eb; }
+    .badge { display: inline-block; width: fit-content; font-size: 0.74rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+    .y1 { background: #dbeafe; color: #1e40af; }
+    .y2 { background: #fef3c7; color: #92400e; }
+    .y3 { background: #fee2e2; color: #991b1b; }
+    .card h3 { font-size: 1.08rem; margin-bottom: 6px; }
+    .card p { font-size: 0.88rem; color: #4b5563; margin-bottom: 16px; }
+
+    .btn { display: block; width: 100%; border: none; cursor: pointer; text-align: center; background: #047857; color: #fff; padding: 10px 12px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .btn:hover { background: #065f46; }
+    .btn.busy { background: #374151; }
+    .btn.portal { background: #1f2937; margin-top: 8px; font-size: 0.82rem; padding: 8px 10px; }
+
+    .notice { background: #fffbeb; border: 1px solid #fcd34d; color: #78350f; border-radius: 10px; padding: 12px 14px; font-size: 0.88rem; margin-top: 14px; }
+    .empty { display: none; text-align: center; padding: 40px 16px; color: #4b5563; }
+    footer { background: #0a0a0a; color: #9ca3af; text-align: center; padding: 20px; font-size: 0.85rem; border-top: 1px solid #333; }
+
+    @media (max-width: 720px) {
+      .nav-content { grid-template-columns: auto auto; }
+      .center-brand { grid-column: 1 / -1; order: 3; font-size: 1.05rem; letter-spacing: 0.1em; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#top" class="brand">
+        <img src="file_000000007398821090617a3422c44392.png" />
+        <span>ICE-Code</span>
+      </a>
+
+      <div class="center-brand">OBIRI-YEBOAHcode</div>
+
+      <div class="nav-right">
+        <button type="button" class="speech-btn" id="madaraPlayBtn" aria-pressed="false">
+          <span id="madaraIcon">&#9654;</span>
+          <span id="madaraLabel">Madara Speech</span>
+        </button>
+        <nav class="nav-links">
+          <a href="#manuals">Manuals</a>
+          <a href="https://curriculumresources.edu.gh/">MoE Portal</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section id="top" class="hero">
+    <div class="container">
+      <h2>Ghana SHS Learner Manuals (Years 1, 2 &amp; 3)</h2>
+      <p>Direct PDF download cards for all 12 subjects when a direct file URL is set—with a fallback portal link when only a webpage exists.</p>
+      <div class="controls">
+        <input type="text" id="searchInput" placeholder="Search subject (e.g. Add Maths, Inter Science, Agric)..." />
+        <div class="filter-row" id="yearFilters">
+          <button class="filter-btn active" data-year="all">All Years (36)</button>
+          <button class="filter-btn" data-year="year1">Year 1</button>
+          <button class="filter-btn" data-year="year2">Year 2</button>
+          <button class="filter-btn" data-year="year3">Year 3</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="manuals" class="container">
+    <div class="notice">
+      <strong>Direct-download rule:</strong> Put direct <code>.pdf</code> links inside <code>DIRECT_PDF_URLS</code> (or host PDFs in your own <code>manuals/</code> folder). If a card has no direct PDF yet, its main button opens the portal page where Ghana’s download sits so users aren’t stuck.
+    </div>
+    <div class="status-bar">
+      <span id="resultCount">Showing 36 manuals</span>
+      <span>OBIRI-YEBOAHcode Direct Hub</span>
+    </div>
+    <div class="manuals-grid" id="manualsGrid"></div>
+    <div class="empty" id="emptyState">No matching subject manual found. Try clearing your search or switching years.</div>
+  </main>
+
+  <footer>
+    &copy; 2026 OBIRI-YEBOAHcode | Ghana SHS Learner Manuals Hub
+  </footer>
+
+  <script>
+    const SUBJECTS = [
+      { id: "geography", name: "Geography", desc: "Map work, landforms, climate, and spatial analysis." },
+      { id: "physics", name: "Physics", desc: "Mechanics, thermal physics, waves, electricity, and optics." },
+      { id: "add-maths", name: "Additional Mathematics", desc: "Functions, vectors, calculus, trigonometry, and proof." },
+      { id: "core-maths", name: "Core Mathematics", desc: "Number systems, algebra, mensuration, statistics, and probability." },
+      { id: "social-studies", name: "Social Studies", desc: "Governance, civic responsibility, society, and national development." },
+      { id: "english", name: "English Language", desc: "Grammar, comprehension, summary, composition, and oral skills." },
+      { id: "chemistry", name: "Chemistry", desc: "Atomic structure, bonding, stoichiometry, energetics, and organic chemistry." },
+      { id: "ict", name: "ICT", desc: "Computing fundamentals, productivity tools, networks, and digital safety." },
+      { id: "biology", name: "Biology", desc: "Cells, genetics, physiology, ecology, and biodiversity." },
+      { id: "economics", name: "Economics", desc: "Microeconomics, macroeconomics, markets, trade, and policy." },
+      { id: "agric", name: "Agricultural Science", desc: "Crop production, soil science, livestock, and agribusiness." },
+      { id: "inter-science", name: "Integrated Science", desc: "Foundational cross-disciplinary science for SHS learners." }
+    ];
+
+    const YEAR_META = {
+      year1: { label: "Year 1", badgeClass: "y1", portal: "https://curriculumresources.edu.gh/year1/" },
+      year2: { label: "Year 2", badgeClass: "y2", portal: "https://curriculumresources.edu.gh/year2/" },
+      year3: { label: "Year 3", badgeClass: "y3", portal: "https://curriculumresources.edu.gh/year3/" }
+    };
+
+    const DIRECT_PDF_URLS = {};
+
+    const PORTAL_OVERRIDES = {
+      "year1-core-maths": "https://curriculumresources.edu.gh/year1_mathematics/",
+      "year1-social-studies": "https://curriculumresources.edu.gh/year1_social-studies/",
+      "year2-social-studies": "https://curriculumresources.edu.gh/year2_social-studies/",
+      "year3-inter-science": "https://curriculumresources.edu.gh/year3_general-science/"
+    };
+
+    const grid = document.getElementById("manualsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const yearButtons = document.querySelectorAll("#yearFilters .filter-btn");
+    const resultCount = document.getElementById("resultCount");
+    const emptyState = document.getElementById("emptyState");
+
+    let activeYear = "all";
+
+    const manuals = [];
+    for (const yearKey of ["year1", "year2", "year3"]) {
+      for (const subj of SUBJECTS) {
+        const key = `${yearKey}-${subj.id}`;
+        manuals.push({
+          key,
+          yearKey,
+          yearLabel: YEAR_META[yearKey].label,
+          badgeClass: YEAR_META[yearKey].badgeClass,
+          subject: subj.name,
+          desc: subj.desc,
+          fileName: `${key}.pdf`,
+          pdfUrl: DIRECT_PDF_URLS[key] || "",
+          portalUrl: PORTAL_OVERRIDES[key] || YEAR_META[yearKey].portal
+        });
+      }
+    }
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = manuals.filter(m => {
+        const yearOk = activeYear === "all" || m.yearKey === activeYear;
+        const textOk = !q || m.subject.toLowerCase().includes(q) || m.yearLabel.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q);
+        return yearOk && textOk;
+      });
+
+      grid.innerHTML = filtered.map(m => {
+        if (m.pdfUrl) {
+          return `
+            <article class="card">
+              <div>
+                <span class="badge ${m.badgeClass}">${m.yearLabel}</span>
+                <h3>${m.subject}</h3>
+                <p>${m.desc}</p>
+              </div>
+              <div>
+                <a class="btn dl-link" href="${m.pdfUrl}" download="${m.fileName}">Download ${m.yearLabel} PDF</a>
+                <a class="btn portal" href="${m.portalUrl}">MoE Page</a>
+              </div>
+            </article>
+          `;
+        }
+        return `
+          <article class="card">
+            <div>
+              <span class="badge ${m.badgeClass}">${m.yearLabel}</span>
+              <h3>${m.subject}</h3>
+              <p>${m.desc}</p>
+            </div>
+            <a class="btn" href="${m.portalUrl}">Get ${m.yearLabel} Manual</a>
+          </article>
+        `;
+      }).join("");
+
+      resultCount.textContent = `Showing ${filtered.length} of ${manuals.length} manuals`;
+      emptyState.style.display = filtered.length ? "none" : "block";
+    }
+
+    grid.addEventListener("click", async (e) => {
+      const link = e.target.closest("a.dl-link");
+      if (!link) return;
+      const href = link.getAttribute("href");
+      const filename = link.getAttribute("download") || "manual.pdf";
+      try {
+        e.preventDefault();
+        const originalText = link.textContent;
+        link.classList.add("busy");
+        link.textContent = "Starting download...";
+        const res = await fetch(href);
+        if (!res.ok) throw new Error("Fetch failed");
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        link.textContent = "Downloaded ✓";
+        setTimeout(() => {
+          link.classList.remove("busy");
+          link.textContent = originalText;
+        }, 1800);
+      } catch {
+        window.location.href = href;
+      }
+    });
+
+    yearButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeYear = btn.dataset.year;
+        yearButtons.forEach(b => b.classList.toggle("active", b === btn));
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", render);
+    render();
+
+    // Original Madara-inspired motivational speech via browser TTS
+    const madaraBtn = document.getElementById("madaraPlayBtn");
+    const madaraIcon = document.getElementById("madaraIcon");
+    const madaraLabel = document.getElementById("madaraLabel");
+
+    const MADARA_MOTIVATION =
+      "Wake up to reality. Comfort fades, and excuses never built an empire. " +
+      "If you want mastery, stop waiting for permission—open the manual, study the equations, " +
+      "and turn every setback into proof of your strength.";
+
+    let isSpeaking = false;
+
+    function setSpeechUi(playing) {
+      isSpeaking = playing;
+      madaraBtn.classList.toggle("playing", playing);
+      madaraBtn.setAttribute("aria-pressed", String(playing));
+      madaraIcon.innerHTML = playing ? "&#9632;" : "&#9654;";
+      madaraLabel.textContent = playing ? "Stop Speech" : "Madara Speech";
+    }
+
+    madaraBtn.addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) {
+        alert("Speech playback is not supported in this browser.");
+        return;
+      }
+
+      if (isSpeaking || window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        setSpeechUi(false);
+        return;
+      }
+
+      const utterance = new SpeechSynthesisUtterance(MADARA_MOTIVATION);
+      utterance.pitch = 0.72;
+      utterance.rate = 0.92;
+      utterance.onend = () => setSpeechUi(false);
+      utterance.onerror = () => setSpeechUi(false);
+
+      setSpeechUi(true);
+      window.speechSynthesis.speak(utterance);
+    });
+  </script>
+</body>
+</html>
